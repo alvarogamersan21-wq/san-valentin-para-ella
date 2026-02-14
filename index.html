@@ -1,69 +1,114 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
 <meta charset="UTF-8">
-<title>Para Ti 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Mi Amiga 💖</title>
+
 <style>
 body{
-    margin:0;
-    padding:0;
-    background: linear-gradient(135deg, #ff758c, #ff7eb3);
-    font-family: 'Arial', sans-serif;
-    text-align:center;
-    color:white;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    height:100vh;
+  margin:0;
+  padding:0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  overflow:hidden;
+  text-align:center;
+  color:white;
 }
 
-.card{
-    background: rgba(255,255,255,0.15);
-    padding:40px;
-    border-radius:25px;
-    box-shadow: 0 0 25px rgba(0,0,0,0.2);
-    max-width:400px;
+.container{
+  position:relative;
+  top:50%;
+  transform:translateY(-50%);
 }
 
 h1{
-    font-size:32px;
-    margin-bottom:20px;
+  font-size:28px;
+  animation: fadeIn 3s ease-in-out;
 }
 
 p{
-    font-size:18px;
-    line-height:1.6;
+  font-size:18px;
+  margin:20px;
+  animation: fadeIn 5s ease-in-out;
 }
 
+button{
+  padding:12px 25px;
+  font-size:16px;
+  border:none;
+  border-radius:25px;
+  background:white;
+  color:#ff4b5c;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+button:hover{
+  background:#ff4b5c;
+  color:white;
+}
+
+@keyframes fadeIn{
+  from{opacity:0;}
+  to{opacity:1;}
+}
+
+/* Corazones */
 .heart{
-    font-size:40px;
-    animation: latido 1s infinite;
+  position: fixed;
+  color: red;
+  animation: float 6s linear infinite;
 }
 
-@keyframes latido{
-    0%{transform:scale(1);}
-    50%{transform:scale(1.2);}
-    100%{transform:scale(1);}
+@keyframes float{
+  0%{transform:translateY(100vh);}
+  100%{transform:translateY(-10vh);}
 }
 </style>
 </head>
 
 <body>
 
-<div class="card">
-<div class="heart">💖</div>
-<h1>Feliz San Valentín</h1>
+<div class="container">
+  <h1>💖 Feliz Día de San Valentín 💖</h1>
+  <p>
+    Quería decirte que eres una persona muy especial para mí 🌹<br>
+    Gracias por tu amistad, tu sonrisa y tu forma tan linda de ser ✨<br><br>
+    Aunque sea como amigos, quiero que sepas que te quiero mucho 💌
+  </p>
 
-<p>No todos los días encuentro a alguien tan especial…</p>
-<p>pero la vida me regaló tu amistad ✨</p>
-<p>Tu sonrisa ilumina mis días,</p>
-<p>tu forma de ser hace que todo sea más bonito 💕</p>
-<p>Y aunque seamos amigos…</p>
-<p>quiero que sepas que ocupas un lugar muy especial en mi corazón 🌹</p>
+  <button onclick="mostrarMensaje()">Toca aquí 💘</button>
 
-<p><strong>Con cariño,</strong></p>
-<p><strong>Álvaro 💌</strong></p>
+  <p id="mensaje" style="display:none; margin-top:20px; font-size:20px;">
+    Siempre voy a estar para ti 💖✨
+  </p>
 </div>
+
+<!-- Música -->
+<audio autoplay loop>
+  <source src="https://www2.cs.uic.edu/~i101/SoundFiles/CanoninD.wav" type="audio/wav">
+</audio>
+
+<script>
+function mostrarMensaje(){
+  document.getElementById("mensaje").style.display="block";
+}
+
+// Crear corazones
+setInterval(function(){
+  var heart = document.createElement("div");
+  heart.className="heart";
+  heart.innerHTML="💖";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.fontSize=(Math.random()*20+10)+"px";
+  document.body.appendChild(heart);
+
+  setTimeout(function(){
+    heart.remove();
+  },6000);
+},500);
+</script>
 
 </body>
 </html>
